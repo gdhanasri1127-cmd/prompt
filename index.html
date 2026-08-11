@@ -1,0 +1,2761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AgriGuard AI</title>
+
+<style>
+
+/* ==============================
+   BASIC
+============================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f9f6;
+    color: #17351f;
+}
+
+
+/* ==============================
+   NAVBAR
+============================== */
+
+.navbar {
+    height: 75px;
+    background: white;
+    border-bottom: 1px solid #dce8df;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+
+    background: #e5f5e9;
+
+    border-radius: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+.logo h1 {
+    font-size: 20px;
+}
+
+.logo p {
+    font-size: 11px;
+    color: #718078;
+}
+
+.status {
+    padding: 8px 15px;
+
+    border: 1px solid #dce8df;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    color: #607066;
+}
+
+.status-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    background: #22a653;
+
+    border-radius: 50%;
+
+    margin-right: 6px;
+}
+
+
+/* ==============================
+   HERO
+============================== */
+
+.hero {
+    max-width: 1200px;
+
+    margin: auto;
+
+    min-height: 530px;
+
+    padding: 80px 25px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 60px;
+
+    align-items: center;
+}
+
+.hero-badge {
+    display: inline-block;
+
+    background: #e5f5e9;
+
+    color: #21854b;
+
+    padding: 8px 14px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+}
+
+.hero h2 {
+    font-size: 60px;
+
+    line-height: 1.05;
+
+    margin: 18px 0;
+
+    letter-spacing: -3px;
+}
+
+.hero h2 span {
+    color: #21854b;
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.hero-text p {
+    color: #68756d;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+}
+
+
+/* ==============================
+   BUTTON
+============================== */
+
+.primary-btn {
+    border: none;
+
+    background: #21854b;
+
+    color: white;
+
+    padding: 15px 25px;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    background: #103b23;
+
+    transform: translateY(-2px);
+}
+
+
+/* ==============================
+   HERO VISUAL
+============================== */
+
+.hero-visual {
+    height: 360px;
+
+    background: linear-gradient(
+        135deg,
+        #e8f7eb,
+        #c6e5ce
+    );
+
+    border-radius: 30px;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.leaf {
+    position: absolute;
+
+    font-size: 100px;
+}
+
+.leaf1 {
+    left: 10%;
+    bottom: 15px;
+}
+
+.leaf2 {
+    right: 10%;
+    bottom: 20px;
+    font-size: 80px;
+}
+
+.leaf3 {
+    top: 20px;
+    right: 40%;
+    font-size: 60px;
+}
+
+.ai-box {
+    position: absolute;
+
+    left: 10%;
+    top: 40%;
+
+    width: 80%;
+
+    padding: 20px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,.08);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.ai-icon {
+    width: 50px;
+    height: 50px;
+
+    background: #e5f5e9;
+
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+.ai-box small {
+    color: #718078;
+}
+
+.ai-check {
+    margin-left: auto;
+
+    width: 30px;
+    height: 30px;
+
+    background: #e5f5e9;
+
+    color: #21854b;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ==============================
+   ANALYZER
+============================== */
+
+.analyzer {
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 70px 25px;
+}
+
+.section-title span {
+    color: #21854b;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    font-weight: bold;
+}
+
+.section-title h2 {
+    font-size: 35px;
+
+    margin: 7px 0;
+}
+
+.section-title p {
+    color: #718078;
+
+    margin-bottom: 25px;
+}
+
+
+/* ==============================
+   INPUT CARDS
+============================== */
+
+.input-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 20px;
+}
+
+.card {
+    background: white;
+
+    border: 1px solid #dce8df;
+
+    border-radius: 22px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 10px 30px rgba(16,59,35,.05);
+}
+
+.step {
+    color: #21854b;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+.card h3 {
+    margin: 10px 0 6px;
+}
+
+.card > p {
+    color: #718078;
+
+    font-size: 13px;
+
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   IMAGE UPLOAD
+============================== */
+
+.upload {
+    height: 210px;
+
+    border: 2px dashed #a7cdb2;
+
+    background: #f3faf5;
+
+    border-radius: 17px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    overflow: hidden;
+}
+
+.upload input {
+    display: none;
+}
+
+.upload-content {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+.camera {
+    font-size: 42px;
+
+    margin-bottom: 10px;
+}
+
+.upload-content small {
+    color: #718078;
+
+    margin-top: 5px;
+}
+
+.preview {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: none;
+}
+
+.secondary-btn {
+    width: 100%;
+
+    margin-top: 10px;
+
+    padding: 12px;
+
+    border-radius: 11px;
+
+    border: 1px solid #dce8df;
+
+    background: white;
+
+    color: #21854b;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* ==============================
+   LOCATION
+============================== */
+
+.input-label {
+    display: block;
+
+    font-size: 12px;
+
+    color: #68756d;
+
+    margin-bottom: 7px;
+}
+
+.location-input {
+    width: 100%;
+
+    padding: 14px;
+
+    border: 1px solid #dce8df;
+
+    border-radius: 11px;
+
+    outline: none;
+}
+
+.location-input:focus {
+    border-color: #21854b;
+}
+
+.location-status {
+    margin-top: 12px;
+
+    background: #f0f8f2;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    color: #68756d;
+
+    font-size: 11px;
+}
+
+
+/* ==============================
+   ANALYSIS
+============================== */
+
+.analysis-list {
+    display: grid;
+
+    gap: 9px;
+
+    margin-top: 20px;
+}
+
+.analysis-list div {
+    padding: 10px;
+
+    background: #f0f8f2;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+}
+
+.analyze-btn {
+    width: 100%;
+
+    margin-top: 18px;
+}
+
+.loader {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 15px;
+
+    padding: 13px;
+
+    background: #e5f5e9;
+
+    border-radius: 10px;
+}
+
+.spinner {
+    width: 25px;
+    height: 25px;
+
+    border: 3px solid #cde3d3;
+
+    border-top-color: #21854b;
+
+    border-radius: 50%;
+
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+.loader strong {
+    display: block;
+
+    font-size: 12px;
+}
+
+.loader small {
+    color: #718078;
+
+    font-size: 10px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ==============================
+   RESULTS
+============================== */
+
+.results {
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 70px 25px;
+
+    animation: appear .6s ease;
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.results-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: end;
+
+    margin-bottom: 25px;
+}
+
+.results-header span {
+    color: #21854b;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    font-weight: bold;
+}
+
+.results-header h2 {
+    font-size: 35px;
+}
+
+.risk {
+    background: #fff0ef;
+
+    color: #bd403c;
+
+    padding: 8px 14px;
+
+    border-radius: 30px;
+
+    font-size: 10px;
+
+    font-weight: bold;
+}
+
+.results-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+}
+
+
+/* ==============================
+   HEALTH
+============================== */
+
+.crop-name {
+    color: #21854b;
+
+    font-weight: bold;
+}
+
+.health-card h3 {
+    font-size: 25px;
+
+    margin: 5px 0;
+}
+
+.muted {
+    color: #718078;
+
+    font-size: 13px;
+}
+
+.confidence {
+    margin-top: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.confidence-circle {
+    width: 75px;
+    height: 75px;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #21854b 92%,
+        #e3eee5 0
+    );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+}
+
+.confidence-circle::after {
+    content: "";
+
+    position: absolute;
+
+    width: 59px;
+    height: 59px;
+
+    background: white;
+
+    border-radius: 50%;
+}
+
+.confidence-circle span {
+    position: relative;
+
+    z-index: 2;
+
+    color: #21854b;
+
+    font-weight: bold;
+}
+
+
+/* ==============================
+   WEATHER
+============================== */
+
+.weather-main {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.temperature {
+    font-size: 55px;
+
+    letter-spacing: -3px;
+}
+
+.weather-main strong,
+.weather-main small {
+    display: block;
+}
+
+.weather-main small {
+    color: #718078;
+
+    margin-top: 3px;
+}
+
+.weather-data {
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 8px;
+
+    margin-top: 20px;
+}
+
+.weather-data div {
+    background: #f0f8f2;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.weather-data strong,
+.weather-data span {
+    display: block;
+}
+
+.weather-data span {
+    font-size: 10px;
+
+    color: #718078;
+}
+
+
+/* ==============================
+   WIDE CARDS
+============================== */
+
+.wide {
+    grid-column: span 2;
+}
+
+.symptoms {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 18px;
+}
+
+.symptoms span {
+    background: #e5f5e9;
+
+    color: #17351f;
+
+    padding: 7px 10px;
+
+    border-radius: 9px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+}
+
+
+/* ==============================
+   TREATMENT
+============================== */
+
+.treatment-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 30px;
+}
+
+.treatment-grid h4 {
+    margin-bottom: 10px;
+}
+
+.treatment-grid ul {
+    padding-left: 20px;
+
+    color: #718078;
+
+    font-size: 13px;
+}
+
+.treatment-grid li {
+    margin-bottom: 8px;
+}
+
+.avoid {
+    margin-top: 20px;
+
+    padding: 13px;
+
+    background: #fff5e5;
+
+    color: #76551e;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+}
+
+
+/* ==============================
+   FORECAST
+============================== */
+
+.forecast {
+    display: grid;
+
+    grid-template-columns: repeat(4,1fr);
+
+    gap: 10px;
+}
+
+.forecast-item {
+    border: 1px solid #dce8df;
+
+    border-radius: 13px;
+
+    padding: 15px;
+
+    text-align: center;
+}
+
+.forecast-item span {
+    display: block;
+
+    font-size: 25px;
+
+    margin: 7px;
+}
+
+.forecast-item small {
+    color: #718078;
+
+    display: block;
+
+    font-size: 10px;
+}
+
+
+/* ==============================
+   ACTION WINDOW
+============================== */
+
+.action-window {
+    grid-column: span 2;
+
+    background: linear-gradient(
+        135deg,
+        #103b23,
+        #21854b
+    );
+
+    color: white;
+
+    border-radius: 23px;
+
+    padding: 30px;
+
+    display: flex;
+
+    gap: 18px;
+}
+
+.action-icon {
+    width: 55px;
+    height: 55px;
+
+    background: rgba(255,255,255,.12);
+
+    border-radius: 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 27px;
+}
+
+.action-window small {
+    color: #bce7c7;
+
+    letter-spacing: 2px;
+
+    font-weight: bold;
+}
+
+.action-window h2 {
+    margin: 6px 0;
+
+    font-size: 28px;
+}
+
+.action-window p {
+    color: #dceee1;
+
+    font-size: 13px;
+
+    max-width: 850px;
+}
+
+.tags {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 15px;
+}
+
+.tags span {
+    padding: 6px 10px;
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,.12);
+
+    font-size: 10px;
+}
+
+
+/* ==============================
+   WEATHER ALERT
+============================== */
+
+.alert {
+    margin-top: 18px;
+
+    padding: 17px;
+
+    background: #fff5e5;
+
+    border: 1px solid #ecd39d;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    gap: 12px;
+}
+
+.alert-icon {
+    font-size: 25px;
+}
+
+.alert strong {
+    color: #76551e;
+}
+
+.alert p {
+    color: #82632d;
+
+    font-size: 12px;
+
+    margin-top: 4px;
+}
+
+
+/* ==============================
+   HISTORY
+============================== */
+
+.history {
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 70px 25px;
+}
+
+.history-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: end;
+
+    margin-bottom: 20px;
+}
+
+.history-header span {
+    color: #21854b;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    font-weight: bold;
+}
+
+.history-header h2 {
+    font-size: 35px;
+}
+
+.clear-btn {
+    background: none;
+
+    border: none;
+
+    color: #21854b;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+.history-item {
+    background: white;
+
+    border: 1px solid #dce8df;
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 10px;
+}
+
+.history-icon {
+    width: 45px;
+    height: 45px;
+
+    background: #e5f5e9;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 22px;
+}
+
+.history-item p {
+    color: #718078;
+
+    font-size: 11px;
+}
+
+.history-risk {
+    margin-left: auto;
+
+    color: #bd403c;
+
+    font-size: 10px;
+
+    font-weight: bold;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    padding: 30px;
+
+    background: white;
+
+    border-top: 1px solid #dce8df;
+
+    text-align: center;
+
+    color: #718078;
+
+    font-size: 12px;
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media(max-width:900px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        height: 280px;
+    }
+
+    .input-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wide,
+    .action-window {
+        grid-column: span 1;
+    }
+
+}
+
+@media(max-width:600px) {
+
+    .navbar {
+        padding: 0 15px;
+    }
+
+    .status {
+        display: none;
+    }
+
+    .hero {
+        padding: 50px 18px;
+    }
+
+    .hero h2 {
+        font-size: 42px;
+    }
+
+    .hero-visual {
+        display: none;
+    }
+
+    .analyzer,
+    .results,
+    .history {
+        padding: 50px 15px;
+    }
+
+    .treatment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .forecast {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .action-window {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ==============================
+     NAVBAR
+============================== -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            🌱
+        </div>
+
+        <div>
+
+            <h1>AgriGuard AI</h1>
+
+            <p>
+                AI-Powered Crop & Climate Advisory
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="status">
+
+        <span class="status-dot"></span>
+
+        Demo Mode
+
+    </div>
+
+</header>
+
+
+
+<!-- ==============================
+     HERO
+============================== -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <span class="hero-badge">
+            🌾 SMART AGRICULTURE
+        </span>
+
+
+        <h2>
+
+            Turn Field Conditions Into
+
+            <span>
+                Smarter Farm Decisions
+            </span>
+
+        </h2>
+
+
+        <p>
+
+            Upload a crop image, share your location
+            and get an AI-powered crop health diagnosis
+            with weather-aware recommendations.
+
+        </p>
+
+
+        <button
+            class="primary-btn"
+            onclick="scrollToAnalyzer()"
+        >
+
+            Analyze My Crop →
+
+        </button>
+
+    </div>
+
+
+
+    <div class="hero-visual">
+
+        <div class="leaf leaf1">
+            🌿
+        </div>
+
+        <div class="leaf leaf2">
+            🌱
+        </div>
+
+        <div class="leaf leaf3">
+            🍃
+        </div>
+
+
+        <div class="ai-box">
+
+            <div class="ai-icon">
+                🤖
+            </div>
+
+            <div>
+
+                <strong>
+                    AI Field Analysis
+                </strong>
+
+                <br>
+
+                <small>
+                    Crop health + climate intelligence
+                </small>
+
+            </div>
+
+            <div class="ai-check">
+                ✓
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==============================
+     ANALYZER
+============================== -->
+
+<section
+    class="analyzer"
+    id="analyzer"
+>
+
+
+    <div class="section-title">
+
+        <span>
+            FIELD INPUT
+        </span>
+
+        <h2>
+            Analyze Your Crop
+        </h2>
+
+        <p>
+            Give us three simple inputs to generate your advisory.
+        </p>
+
+    </div>
+
+
+
+    <div class="input-grid">
+
+
+        <!-- IMAGE -->
+
+        <div class="card">
+
+            <div class="step">
+                STEP 01
+            </div>
+
+            <h3>
+                Upload Crop Image
+            </h3>
+
+            <p>
+                Take or upload a clear photo of the affected leaf.
+            </p>
+
+
+            <label class="upload">
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/*"
+                >
+
+
+                <div
+                    class="upload-content"
+                    id="uploadContent"
+                >
+
+                    <div class="camera">
+                        📷
+                    </div>
+
+                    <strong>
+                        Upload Leaf Image
+                    </strong>
+
+                    <small>
+                        JPG, PNG or WebP
+                    </small>
+
+                </div>
+
+
+                <img
+                    id="preview"
+                    class="preview"
+                >
+
+            </label>
+
+
+            <button
+                class="secondary-btn"
+                onclick="openCamera()"
+            >
+
+                📸 Use Camera
+
+            </button>
+
+        </div>
+
+
+
+        <!-- LOCATION -->
+
+        <div class="card">
+
+            <div class="step">
+                STEP 02
+            </div>
+
+            <h3>
+                Set Your Location
+            </h3>
+
+            <p>
+                Weather conditions depend on your field location.
+            </p>
+
+
+            <label class="input-label">
+                Village / City
+            </label>
+
+
+            <input
+                id="locationInput"
+                class="location-input"
+                placeholder="Example: Guntur, Andhra Pradesh"
+            >
+
+
+            <button
+                class="secondary-btn"
+                onclick="getLocation()"
+            >
+
+                📍 Use My Location
+
+            </button>
+
+
+            <div
+                id="locationStatus"
+                class="location-status"
+            >
+
+                Location not detected
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ANALYSIS -->
+
+        <div class="card">
+
+            <div class="step">
+                STEP 03
+            </div>
+
+            <h3>
+                Run AI Analysis
+            </h3>
+
+            <p>
+                Combine crop health and climate intelligence.
+            </p>
+
+
+            <div class="analysis-list">
+
+                <div>
+                    📷 Crop image
+                </div>
+
+                <div>
+                    📍 Field location
+                </div>
+
+                <div>
+                    🌦️ Weather signals
+                </div>
+
+                <div>
+                    🧠 AI advisory
+                </div>
+
+            </div>
+
+
+            <button
+                class="primary-btn analyze-btn"
+                onclick="analyzeCrop()"
+            >
+
+                ✨ Analyze Crop
+
+            </button>
+
+
+            <div
+                class="loader hidden"
+                id="loader"
+            >
+
+                <div class="spinner"></div>
+
+                <div>
+
+                    <strong id="loaderTitle">
+                        Analyzing crop...
+                    </strong>
+
+                    <small id="loaderText">
+                        Checking crop health
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==============================
+     RESULTS
+============================== -->
+
+<section
+    class="results hidden"
+    id="results"
+>
+
+
+    <div class="results-header">
+
+        <div>
+
+            <span>
+                AI ADVISORY
+            </span>
+
+            <h2>
+                Crop Health Report
+            </h2>
+
+        </div>
+
+
+        <div class="risk">
+            HIGH RISK
+        </div>
+
+    </div>
+
+
+
+    <div class="results-grid">
+
+
+        <!-- HEALTH -->
+
+        <div class="card health-card">
+
+            <div class="step">
+                🌿 CROP HEALTH
+            </div>
+
+
+            <div
+                class="crop-name"
+                id="cropName"
+            >
+                Tomato
+            </div>
+
+
+            <h3 id="disease">
+                Possible Early Blight
+            </h3>
+
+
+            <p class="muted">
+                Moderate severity
+            </p>
+
+
+            <div class="confidence">
+
+                <div class="confidence-circle">
+
+                    <span id="confidence">
+                        92%
+                    </span>
+
+                </div>
+
+                <strong>
+                    AI Confidence
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- WEATHER -->
+
+        <div class="card">
+
+            <div class="step">
+                🌦️ CURRENT WEATHER
+            </div>
+
+
+            <div class="weather-main">
+
+                <div
+                    class="temperature"
+                    id="temperature"
+                >
+                    31°
+                </div>
+
+
+                <div>
+
+                    <strong id="condition">
+                        Partly Cloudy
+                    </strong>
+
+                    <small>
+                        Your Field
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="weather-data">
+
+                <div>
+
+                    <strong id="humidity">
+                        78%
+                    </strong>
+
+                    <span>
+                        Humidity
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <strong id="rain">
+                        60%
+                    </strong>
+
+                    <span>
+                        Rain
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <strong id="wind">
+                        11 km/h
+                    </strong>
+
+                    <span>
+                        Wind
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- DIAGNOSIS -->
+
+        <div class="card wide">
+
+            <div class="step">
+                🔬 AI DIAGNOSIS
+            </div>
+
+
+            <h3>
+                What is wrong?
+            </h3>
+
+
+            <p class="muted">
+
+                The uploaded leaf shows symptoms
+                consistent with early blight.
+                Brown circular lesions, yellowing
+                and progressive leaf damage are
+                visible indicators.
+
+            </p>
+
+
+            <div class="symptoms">
+
+                <span>
+                    ✓ Brown lesions
+                </span>
+
+                <span>
+                    ✓ Yellowing
+                </span>
+
+                <span>
+                    ✓ Leaf damage
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TREATMENT -->
+
+        <div class="card wide">
+
+            <div class="step">
+                🩺 TREATMENT PLAN
+            </div>
+
+
+            <div class="treatment-grid">
+
+
+                <div>
+
+                    <h4>
+                        Immediate Action
+                    </h4>
+
+                    <ul>
+
+                        <li>
+                            Remove severely affected leaves.
+                        </li>
+
+                        <li>
+                            Improve airflow between plants.
+                        </li>
+
+                        <li>
+                            Inspect nearby plants.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div>
+
+                    <h4>
+                        Preventive Measures
+                    </h4>
+
+                    <ul>
+
+                        <li>
+                            Avoid overhead irrigation.
+                        </li>
+
+                        <li>
+                            Remove infected plant debris.
+                        </li>
+
+                        <li>
+                            Monitor surrounding plants.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="avoid">
+
+                ⚠️ <strong>Avoid:</strong>
+
+                Do not spray immediately before rainfall.
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FORECAST -->
+
+        <div class="card wide">
+
+            <div class="step">
+                📅 NEXT 24 HOURS
+            </div>
+
+
+            <div
+                class="forecast"
+                id="forecast"
+            ></div>
+
+        </div>
+
+
+
+        <!-- ACTION WINDOW -->
+
+        <div class="action-window">
+
+            <div class="action-icon">
+                ⏰
+            </div>
+
+
+            <div>
+
+                <small>
+                    BEST TIME TO ACT
+                </small>
+
+
+                <h2 id="actionTime">
+                    Tomorrow · 6:00 AM – 9:00 AM
+                </h2>
+
+
+                <p id="actionReason">
+
+                    Rain is expected within the next
+                    few hours. Tomorrow morning has
+                    a lower rainfall probability,
+                    moderate temperature and
+                    manageable wind.
+
+                </p>
+
+
+                <div class="tags">
+
+                    <span>
+                        🌧 Rain 18%
+                    </span>
+
+                    <span>
+                        💨 Wind 7 km/h
+                    </span>
+
+                    <span>
+                        🌡 24°C
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ALERT -->
+
+    <div class="alert">
+
+        <div class="alert-icon">
+            🌧️
+        </div>
+
+        <div>
+
+            <strong>
+                Weather Alert
+            </strong>
+
+            <p id="weatherAlert">
+
+                Rain is expected within the next
+                few hours. Avoid weather-sensitive
+                spraying until conditions improve.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==============================
+     HISTORY
+============================== -->
+
+<section class="history">
+
+    <div class="history-header">
+
+        <div>
+
+            <span>
+                FIELD MEMORY
+            </span>
+
+            <h2>
+                Advisory History
+            </h2>
+
+        </div>
+
+
+        <button
+            class="clear-btn"
+            onclick="clearHistory()"
+        >
+            Clear
+        </button>
+
+    </div>
+
+
+    <div id="historyList"></div>
+
+</section>
+
+
+
+<footer>
+
+    🌱 AgriGuard AI
+
+    <br><br>
+
+    Helping farmers make smarter,
+    climate-aware decisions.
+
+</footer>
+
+
+
+<script>
+
+/* ==========================================
+   DEMO DATA
+========================================== */
+
+const demoData = {
+
+    crop: "Tomato",
+
+    disease: "Possible Early Blight",
+
+    confidence: 92
+
+};
+
+
+
+/* ==========================================
+   IMAGE UPLOAD
+========================================== */
+
+const imageInput =
+    document.getElementById("imageInput");
+
+const preview =
+    document.getElementById("preview");
+
+const uploadContent =
+    document.getElementById("uploadContent");
+
+
+imageInput.addEventListener(
+    "change",
+    function() {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload =
+            function(event) {
+
+                preview.src =
+                    event.target.result;
+
+                preview.style.display =
+                    "block";
+
+                uploadContent.style.display =
+                    "none";
+
+            };
+
+
+        reader.readAsDataURL(file);
+
+    }
+);
+
+
+
+/* ==========================================
+   CAMERA
+========================================== */
+
+function openCamera() {
+
+    imageInput.setAttribute(
+        "capture",
+        "environment"
+    );
+
+    imageInput.click();
+
+}
+
+
+
+/* ==========================================
+   SCROLL
+========================================== */
+
+function scrollToAnalyzer() {
+
+    document
+        .getElementById("analyzer")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+
+
+/* ==========================================
+   LOCATION
+========================================== */
+
+let farmerLatitude = null;
+let farmerLongitude = null;
+
+let liveWeather = null;
+
+
+function getLocation() {
+
+    const status =
+        document.getElementById("locationStatus");
+
+
+    if (!navigator.geolocation) {
+
+        status.innerText =
+            "❌ Your browser does not support location.";
+
+        return;
+
+    }
+
+
+    status.innerText =
+        "📍 Detecting your location...";
+
+
+    navigator.geolocation.getCurrentPosition(
+
+        async function(position) {
+
+            farmerLatitude =
+                position.coords.latitude;
+
+            farmerLongitude =
+                position.coords.longitude;
+
+
+            status.innerText =
+                "✓ Location detected: " +
+                farmerLatitude.toFixed(4) +
+                ", " +
+                farmerLongitude.toFixed(4);
+
+
+            // Get real weather
+            await fetchWeather(
+                farmerLatitude,
+                farmerLongitude
+            );
+
+        },
+
+
+        function(error) {
+
+            status.innerText =
+                "❌ Location permission denied.";
+
+            console.log(error);
+
+        }
+
+    );
+
+}
+
+async function fetchWeather(latitude, longitude) {
+
+    try {
+
+        const url =
+            `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&hourly=precipitation_probability,temperature_2m,relative_humidity_2m,wind_speed_10m&forecast_days=2&timezone=auto`;
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Weather API request failed");
+        }
+
+        const data = await response.json();
+
+        liveWeather = {
+
+            temperature:
+                Math.round(
+                    data.current.temperature_2m
+                ),
+
+            humidity:
+                data.current.relative_humidity_2m,
+
+            wind:
+                Math.round(
+                    data.current.wind_speed_10m
+                ),
+
+            rain:
+                data.hourly
+                    .precipitation_probability[0],
+
+            condition:
+                getWeatherCondition(
+                    data.current.weather_code
+                ),
+
+            forecast:
+                data.hourly
+
+        };
+
+        console.log("LIVE WEATHER:", liveWeather);
+
+        updateWeatherUI();
+
+    } catch (error) {
+
+        console.error("Weather error:", error);
+
+        alert(
+            "Could not load live weather. Please check your internet connection."
+        );
+
+    }
+
+}
+
+
+
+/* ==========================================
+   ANALYZE CROP
+========================================== */
+
+async function analyzeCrop() {
+
+    const loader =
+        document.getElementById("loader");
+
+
+    const loaderTitle =
+        document.getElementById(
+            "loaderTitle"
+        );
+
+
+    const loaderText =
+        document.getElementById(
+            "loaderText"
+        );
+
+
+    loader.classList.remove(
+        "hidden"
+    );
+
+
+    loaderTitle.innerText =
+        "Analyzing crop image...";
+
+    loaderText.innerText =
+        "Detecting leaf symptoms";
+
+
+    await wait(1000);
+
+
+    loaderTitle.innerText =
+        "Checking crop health...";
+
+    loaderText.innerText =
+        "Comparing disease patterns";
+
+
+    await wait(1000);
+
+
+    loaderTitle.innerText =
+        "Analyzing weather...";
+
+    loaderText.innerText =
+        "Checking rainfall and wind";
+
+
+    await wait(1000);
+
+
+    loaderTitle.innerText =
+        "Calculating safe action window...";
+
+    loaderText.innerText =
+        "Finding suitable weather conditions";
+
+
+    await wait(1000);
+
+
+    showResults();
+
+
+    loader.classList.add(
+        "hidden"
+    );
+
+
+    document
+        .getElementById("results")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+
+    saveHistory();
+
+}
+
+
+
+/* ==========================================
+   SHOW RESULTS
+========================================== */
+
+function showResults() {
+
+    document
+        .getElementById("cropName")
+        .innerText =
+        demoData.crop;
+
+
+    document
+        .getElementById("disease")
+        .innerText =
+        demoData.disease;
+
+
+    document
+        .getElementById("confidence")
+        .innerText =
+        demoData.confidence + "%";
+
+
+    document
+        .getElementById("temperature")
+        .innerText =
+        demoData.temperature + "°";
+
+
+    document
+        .getElementById("humidity")
+        .innerText =
+        demoData.humidity + "%";
+
+
+    document
+        .getElementById("rain")
+        .innerText =
+        demoData.rain + "%";
+
+
+    document
+        .getElementById("wind")
+        .innerText =
+        demoData.wind + " km/h";
+
+
+    document
+        .getElementById("condition")
+        .innerText =
+        demoData.condition;
+
+
+    calculateActionWindow();
+
+    createForecast();
+
+
+    document
+        .getElementById("results")
+        .classList.remove(
+            "hidden"
+        );
+
+}
+
+
+
+/* ==========================================
+   WEATHER DECISION ENGINE
+========================================== */
+
+function calculateActionWindow() {
+
+    const rain =
+        demoData.rain;
+
+
+    const actionTime =
+        document.getElementById(
+            "actionTime"
+        );
+
+
+    const actionReason =
+        document.getElementById(
+            "actionReason"
+        );
+
+
+    const alert =
+        document.getElementById(
+            "weatherAlert"
+        );
+
+
+    if (rain >= 60) {
+
+        actionTime.innerText =
+            "Tomorrow · 6:00 AM – 9:00 AM";
+
+
+        actionReason.innerText =
+
+            "Rain is expected within the next few hours. Tomorrow morning has a lower rainfall probability, moderate temperature and manageable wind. Confirm local agricultural guidance before treatment.";
+
+
+        alert.innerText =
+
+            "Rain is expected within the next few hours. Avoid weather-sensitive spraying until conditions improve.";
+
+    }
+
+
+    else if (rain >= 30) {
+
+        actionTime.innerText =
+            "Today · Next Dry Window";
+
+
+        actionReason.innerText =
+
+            "Rain probability is moderate. Wait for a lower-rain period with manageable wind before applying weather-sensitive treatments.";
+
+
+        alert.innerText =
+
+            "Moderate rain risk detected. Monitor the forecast before acting.";
+
+    }
+
+
+    else {
+
+        actionTime.innerText =
+            "Today · Suitable Conditions";
+
+
+        actionReason.innerText =
+
+            "Current weather conditions appear favorable for field work. Continue monitoring the forecast before treatment.";
+
+
+        alert.innerText =
+
+            "Current weather conditions are relatively favorable.";
+
+    }
+
+}
+
+
+
+/* ==========================================
+   FORECAST
+========================================== */
+
+function createForecast() {
+
+    const forecast =
+        document.getElementById(
+            "forecast"
+        );
+
+
+    forecast.innerHTML = "";
+
+
+    const data = [
+
+        ["Now", "🌦️", "31°C", "60%"],
+
+        ["+6 Hours", "🌧️", "29°C", "75%"],
+
+        ["+12 Hours", "🌧️", "27°C", "82%"],
+
+        ["Tomorrow", "☀️", "24°C", "18%"]
+
+    ];
+
+
+    data.forEach(
+        function(item) {
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+
+            div.className =
+                "forecast-item";
+
+
+            div.innerHTML =
+
+                "<b>" + item[0] + "</b>" +
+
+                "<span>" + item[1] + "</span>" +
+
+                "<strong>" + item[2] + "</strong>" +
+
+                "<small>Rain " + item[3] +
+                "</small>";
+
+
+            forecast.appendChild(
+                div
+            );
+
+        }
+    );
+
+}
+
+
+
+/* ==========================================
+   HISTORY
+========================================== */
+
+function saveHistory() {
+
+    let history =
+        JSON.parse(
+            localStorage.getItem(
+                "agriHistory"
+            ) || "[]"
+        );
+
+
+    history.unshift({
+
+        crop: demoData.crop,
+
+        disease: demoData.disease,
+
+        date: "Today",
+
+        risk: "HIGH"
+
+    });
+
+
+    history =
+        history.slice(0,5);
+
+
+    localStorage.setItem(
+        "agriHistory",
+        JSON.stringify(history)
+    );
+
+
+    showHistory();
+
+}
+
+
+
+/* ==========================================
+   SHOW HISTORY
+========================================== */
+
+function showHistory() {
+
+    const container =
+        document.getElementById(
+            "historyList"
+        );
+
+
+    const history =
+        JSON.parse(
+            localStorage.getItem(
+                "agriHistory"
+            ) || "[]"
+        );
+
+
+    if (history.length === 0) {
+
+        container.innerHTML =
+
+            "<div class='history-item'>" +
+
+            "<div class='history-icon'>🌱</div>" +
+
+            "<div>" +
+
+            "<strong>No previous analyses</strong>" +
+
+            "<p>Your crop reports will appear here.</p>" +
+
+            "</div>" +
+
+            "</div>";
+
+        return;
+
+    }
+
+
+    container.innerHTML = "";
+
+
+    history.forEach(
+        function(item) {
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+
+            div.className =
+                "history-item";
+
+
+            div.innerHTML =
+
+                "<div class='history-icon'>🍅</div>" +
+
+                "<div>" +
+
+                "<strong>" +
+                item.crop +
+                "</strong>" +
+
+                "<p>" +
+                item.disease +
+                " · " +
+                item.date +
+                "</p>" +
+
+                "</div>" +
+
+                "<span class='history-risk'>" +
+                item.risk +
+                "</span>";
+
+
+            container.appendChild(
+                div
+            );
+
+        }
+    );
+
+}
+
+
+
+/* ==========================================
+   CLEAR HISTORY
+========================================== */
+
+function clearHistory() {
+
+    localStorage.removeItem(
+        "agriHistory"
+    );
+
+    showHistory();
+
+}
+
+
+
+/* ==========================================
+   WAIT FUNCTION
+========================================== */
+
+function wait(milliseconds) {
+
+    return new Promise(
+        function(resolve) {
+
+            setTimeout(
+                resolve,
+                milliseconds
+            );
+
+        }
+    );
+
+}
+
+
+
+/* ==========================================
+   START APPLICATION
+========================================== */
+
+showHistory();
+
+</script>
+
+</body>
+</html>
